@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Epic Bookmarks</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            /* ব্যাকগ্রাউন্ডে আপনার দেওয়া সেই ইমেজটি (AI জেনারেটেড স্টাইল) */
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop') no-repeat center center/cover;
+            overflow: hidden;
+            color: rgb(255, 255, 255);
+        }
+
+        /* মেইন গ্লাস প্যানেল */
+        .container {
+            background: rgba(23, 16, 48, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px;
+            width: 90%;
+            max-width: 1000px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(14, 13, 13, 0.8);
+        }
+
+        /* ঘড়ি ও দিন/রাতের স্টাইল */
+        #clock-section {
+            margin-bottom: 30px;
+        }
+        #time {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(0, 208, 255, 0.685);
+            margin-bottom: 5px;
+        }
+        #greeting {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #00d0ff;
+        }
+
+        /* গ্রিড লেআউট */
+        .bookmark-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            text-decoration: none;
+            color: rgb(255, 255, 255);
+            transition: 0.4s;
+        }
+
+        .icon-wrapper {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .icon-wrapper img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        /* মাউস নিলে যা হবে (Epic Hover Effect) */
+        .card:hover .icon-wrapper {
+            transform: translateY(-10px) scale(1.1);
+            background: rgba(0, 210, 255, 0.2);
+            border-color: #00d0ff;
+            box-shadow: 0 0 30px rgba(1, 195, 248, 0.856);
+        }
+
+        .card span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        /* গ্লোয়িং লাইন */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00d0ff, transparent);
+            margin: 20px 0;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="clock-section">
+            <div id="time">00:00:00</div>
+            <div id="greeting">Loading...</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="bookmark-grid">
+            <a href="https://gemini.google.com" class="card" target="_blank">
+                <div class="icon-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Gemini_language_model_logo.png" alt="Gemini"></div>
+                <span>Gemini</span>
+            </a>
+
+            <a href="https://www.youtube.com" class="card" target="_blank">
+                <div class="icon-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube"></div>
+                <span>YouTube</span>
+            </a>
+
+            <a href="https://mail.google.com" class="card" target="_blank">
+                <div class="icon-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Gmail"></div>
+                <span>Gmail</span>
+            </a>
+
+            <a href="https://github.com" class="card" target="_blank">
+                <div class="icon-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub" style="filter: invert(1);"></div>
+                <span>GitHub</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            // সময় সেট করা
+            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+
+            // দিন না রাত সেটা ঠিক করা
+            let message = "";
+            if (hours >= 5 && hours < 12) message = "Good Morning Baby";
+            else if (hours >= 12 && hours < 17) message = "Good Afternoon Baby";
+            else if (hours >= 17 && hours < 20) message = "Good Evening Baby";
+            else message = " Good Night Baby";
+
+            document.getElementById('greeting').textContent = message;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
